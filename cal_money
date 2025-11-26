@@ -1,0 +1,47 @@
+💸 간단한 파이썬 코드: 환율 계산기
+이번에는 실생활에서 해외 여행이나 해외 직구 시 유용하게 쓸 수 있는 간단한 환율 계산기 코드를 짜드릴게요.
+
+이 코드는 미리 정의된 환율을 사용해 사용자가 입력한 **원화(KRW)**를 **미국 달러(USD)**로 변환해 줍니다.
+
+💵 환율 계산기 코드
+Python
+
+# 1 USD에 대한 원화(KRW) 환율을 상수로 정의합니다. (2025년 11월 기준 임의의 예시 환율)
+EXCHANGE_RATE_KRW_TO_USD = 1350 
+
+def krw_to_usd_converter(krw_amount):
+    """
+    원화 금액을 미국 달러로 변환하는 함수입니다.
+    """
+    if krw_amount < 0:
+        return "⚠️ 금액은 0보다 커야 합니다."
+        
+    # 원화 금액을 환율로 나누어 달러 금액을 계산합니다.
+    usd_amount = krw_amount / EXCHANGE_RATE_KRW_TO_USD
+    
+    # 결과를 소수점 둘째 자리까지 반올림하여 반환합니다.
+    return round(usd_amount, 2)
+
+# --- 사용자 입력 및 출력 ---
+
+print("=== 💰 간단한 환율 계산기 (KRW -> USD) ===")
+
+try:
+    # 사용자로부터 원화 금액을 입력 받습니다.
+    input_krw = float(input("미국 달러로 변환할 원화 금액(KRW)을 입력하세요: "))
+    
+    # 변환 함수를 호출합니다.
+    result_usd = krw_to_usd_converter(input_krw)
+    
+    # 결과를 출력합니다.
+    if isinstance(result_usd, str):
+        print(result_usd) # 오류 메시지 출력
+    else:
+        print(f"\n입력 금액: {input_krw:,.0f} KRW")
+        print(f"현재 환율: 1 USD = {EXCHANGE_RATE_KRW_TO_USD} KRW (예시)")
+        print(f"**변환 결과: {result_usd:,.2f} USD**")
+
+except ValueError:
+    print("❌ 유효한 숫자를 입력해 주세요.")
+    
+print("------------------------------------------------")
